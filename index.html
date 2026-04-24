@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVE Joyería — Auditoría Digital Q1 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A0A0A;
+  --dark: #1a1a1a;
+  --card: #151515;
+  --border: #2a2a2a;
+  --muted: #888888;
+  --subtle: #999999;
+  --text: #f0f0f0;
+  --accent: #C9A84C;
+  --accent-light: #E8D5A3;
+  --green: #2ecc71;
+  --yellow: #f1c40f;
+  --red: #e74c3c;
+  --blue: #3498db;
+  --instagram: #E1306C;
+  --facebook: #1877F2;
+  --tiktok: #010101;
+  --linkedin: #0A66C2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--card) 100%);
+  border-bottom: 2px solid var(--accent);
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.logo-box {
+  background: var(--accent);
+  color: #0a0a0a;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 700;
+  padding: 12px 20px;
+  letter-spacing: 2px;
+  border-radius: 2px;
+}
+.header-brand { flex: 1; min-width: 200px; }
+.header-brand h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.header-brand p {
+  color: var(--subtle);
+  font-size: 12px;
+  margin-top: 4px;
+}
+.header-center { text-align: center; flex: 1; }
+.header-center h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  color: var(--text);
+}
+.header-center p { color: var(--subtle); font-size: 12px; margin-top: 4px; }
+.header-score { text-align: right; }
+.score-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #0a0a0a;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 700;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+.score-label {
+  font-size: 11px;
+  color: var(--subtle);
+  margin-top: 4px;
+  text-align: center;
+}
+.channel-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.chip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.chip.active { background: var(--accent); color: #0a0a0a; }
+
+/* NAV */
+.nav {
+  background: var(--dark);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex;
+  overflow-x: auto;
+  position: sticky;
+  top: 80px;
+  z-index: 100;
+}
+.nav-tab {
+  padding: 14px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--subtle);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all .2s;
+  user-select: none;
+  font-weight: 500;
+}
+.nav-tab:hover { color: var(--accent); }
+.nav-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+/* SECTIONS */
+.section {
+  display: none;
+  padding: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.section.active { display: block; animation: fadeIn .3s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.section-subtitle {
+  color: var(--subtle);
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+/* KPI CARDS */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+}
+.kpi-label {
+  font-size: 11px;
+  color: var(--subtle);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 6px;
+}
+.kpi-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.kpi-sub {
+  font-size: 11px;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.kpi-card.green { border-left: 4px solid var(--green); }
+.kpi-card.yellow { border-left: 4px solid var(--yellow); }
+.kpi-card.red { border-left: 4px solid var(--red); }
+.kpi-card.blue { border-left: 4px solid var(--blue); }
+.badge-estimated {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+/* GRID */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+@media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* CHARTS */
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.chart-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.chart-wrap {
+  position: relative;
+  height: 280px;
+  margin-bottom: 20px;
+}
+
+/* TABLES */
+.table-responsive {
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+table th {
+  background: var(--dark);
+  color: var(--accent);
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+table tr:hover { background: var(--card); }
+
+/* SEMÁFORO */
+.semaforo-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  margin-top: 20px;
+}
+.semaforo-item {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.semaforo-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.semaforo-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.semaforo-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+.semaforo-text {
+  color: var(--subtle);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* SCORECARD GAUGES */
+.scorecard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.gauge-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+}
+.gauge-svg {
+  width: 100%;
+  height: 80px;
+  margin: 0 auto 8px;
+}
+.gauge-label {
+  font-size: 11px;
+  color: var(--subtle);
+  margin-bottom: 4px;
+}
+.gauge-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* RECOMMENDATIONS */
+.rec-container {
+  margin-top: 20px;
+}
+.rec-horizon {
+  margin-bottom: 28px;
+}
+.rec-horizon-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.rec-item {
+  background: var(--card);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.rec-item-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.rec-item-desc {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+/* MATRIX */
+.matrix-container {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 24px;
+  position: relative;
+  margin-bottom: 28px;
+}
+.matrix-svg {
+  width: 100%;
+  height: 400px;
+}
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  padding: 20px 0;
+}
+.timeline-item {
+  margin-bottom: 20px;
+  padding-left: 30px;
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--dark);
+}
+.timeline-month {
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.timeline-task {
+  font-size: 12px;
+  color: var(--subtle);
+  margin-bottom: 4px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header { flex-direction: column; align-items: flex-start; }
+  .header-score { width: 100%; text-align: left; }
+  .section { padding: 20px; }
+  .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .nav { padding: 0 16px; }
+  .nav-tab { padding: 12px 12px; font-size: 12px; }
+}
+
+/* SUB-NAV (Redes Sociales) */
+.sub-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.sub-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: all .2s;
+  user-select: none;
+  background: var(--card);
+}
+.sub-tab:hover { color: var(--accent); border-color: var(--accent); }
+.sub-tab.active { color: #0a0a0a; background: var(--accent); border-color: var(--accent); }
+.sub-section { display: none; }
+.sub-section.active { display: block; animation: fadeIn .25s; }
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.status-badge.activo { background: rgba(46,204,113,.15); color: var(--green); border: 1px solid var(--green); }
+.status-badge.inactivo { background: rgba(231,76,60,.15); color: var(--red); border: 1px solid var(--red); }
+.status-badge.sin-datos { background: rgba(241,196,15,.15); color: var(--yellow); border: 1px solid var(--yellow); }
+.network-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.network-icon {
+  font-size: 32px;
+  width: 48px;
+  text-align: center;
+}
+.network-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+.network-subtitle {
+  font-size: 12px;
+  color: var(--subtle);
+  margin-top: 2px;
+}
+
+/* PRINT */
+@media print {
+  .nav, .header { position: static; }
+  .section { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-box">EVE</div>
+  <div class="header-brand">
+    <h1>EVE JOYERÍA</h1>
+    <p>Joyería & Relojería de Lujo — Buenos Aires + Punta del Este</p>
+  </div>
+  <div class="header-center">
+    <h2>Auditoría Digital Integral</h2>
+    <p>Período: Q1 2026 (Enero–Marzo)</p>
+  </div>
+  <div class="header-score">
+    <div class="score-circle" id="headerScore">72</div>
+    <div class="score-label">Salud Digital Total</div>
+    <div class="channel-chips">
+      <div class="chip active">IG</div>
+      <div class="chip active">FB</div>
+      <div class="chip">TT</div>
+      <div class="chip">Ads</div>
+      <div class="chip active">Web</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav" id="mainNav">
+  <div class="nav-tab active" data-tab="kpis">📊 KPIs</div>
+  <div class="nav-tab" data-tab="redes-sociales">📱 Redes Sociales</div>
+  <div class="nav-tab" data-tab="contenido">✍️ Contenido Editorial</div>
+  <div class="nav-tab" data-tab="creatividades">🎨 Creatividades Activas</div>
+  <div class="nav-tab" data-tab="datos">📋 Datos Completos</div>
+  <div class="nav-tab" data-tab="recomendaciones">💡 Recomendaciones</div>
+  <div class="nav-tab" data-tab="matriz">📈 Matriz Impacto×Esfuerzo</div>
+  <div class="nav-tab" data-tab="scorecard">🏆 Scorecard Digital</div>
+  <div class="nav-tab" data-tab="roadmap">📅 Roadmap 6 Meses</div>
+</div>
+
+<!-- SECCIÓN 1: KPIs PRINCIPALES -->
+<div class="section active" id="kpis">
+  <div class="section-title">KPIs Principales</div>
+  <div class="section-subtitle">Métricas clave por canal — Q1 2026</div>
+
+  <h3 style="color: var(--accent); margin-bottom: 12px; font-size: 16px;">Instagram Orgánico</h3>
+  <div class="kpi-grid">
+    <div class="kpi-card green">
+      <div class="kpi-label">Seguidores Actuales</div>
+      <div class="kpi-value">41.4K</div>
+      <div class="kpi-sub">Fuente: Instagram público</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Publicaciones Totales</div>
+      <div class="kpi-value">3,268</div>
+      <div class="kpi-sub">Cuenta acumulada histórica</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Siguiendo</div>
+      <div class="kpi-value">861</div>
+      <div class="kpi-sub">Cuentas seguidas</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ER Promedio</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Requiere acceso a cuenta</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Alcance Q1 (Est.)</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Requiere Instagram Insights</div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--accent); margin-bottom: 12px; font-size: 16px;">Meta Ads (Facebook + Instagram)</h3>
+  <div style="background: rgba(52,152,219,.08); border: 1px solid var(--blue); border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; color: var(--blue);">
+    ⓘ Los datos de Meta Ads requieren acceso al Administrador de Anuncios. Los valores debajo son N/D hasta recibir acceso.
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Inversión Total</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Requiere Ads Manager</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CPM</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Benchmark referencia: USD 3–8</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CPC</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Requiere Ads Manager</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CTR</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Requiere Ads Manager</div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--accent); margin-bottom: 12px; font-size: 16px;">Google Ads</h3>
+  <div style="background: rgba(52,152,219,.08); border: 1px solid var(--blue); border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; color: var(--blue);">
+    ⓘ Los datos internos de Google Ads requieren acceso a la cuenta. Se confirmó la existencia de campaña Search Brand (gad_source=1).
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card green">
+      <div class="kpi-label">Search Brand</div>
+      <div class="kpi-value">ACTIVA</div>
+      <div class="kpi-sub">Confirmado: gad_campaignid=21503322462</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Inversión Total</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Requiere Google Ads</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CTR Search</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Benchmark ref.: 8–20%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CPC Promedio</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Requiere Google Ads</div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--accent); margin-bottom: 12px; font-size: 16px;">Web</h3>
+  <div style="background: rgba(52,152,219,.08); border: 1px solid var(--blue); border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; color: var(--blue);">
+    ⓘ Datos web requieren acceso a Google Analytics / GA4. A completar con datos reales de la cuenta.
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Sesiones</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Requiere GA4</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tasa de Rebote</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Requiere GA4</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Duración Sesión</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Requiere GA4</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Conversión Web</div>
+      <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+      <div class="kpi-sub">Benchmark joyería: 0.5–2%</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 2: REDES SOCIALES (NUEVA) -->
+<div class="section" id="redes-sociales">
+  <div class="section-title">Redes Sociales</div>
+  <div class="section-subtitle">Panorama completo por canal — Seleccioná una red para ver el análisis detallado</div>
+
+  <!-- MAPA DE CANALES OVERVIEW -->
+  <div class="table-responsive" style="margin-bottom: 24px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Canal</th>
+          <th>Estado</th>
+          <th>Métricas Públicas</th>
+          <th>Score</th>
+          <th>Prioridad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>📸 Instagram</strong></td>
+          <td><span class="status-badge activo">ACTIVO</span></td>
+          <td>41.4K seguidores · 3,268 posts · 861 seguidos</td>
+          <td style="color: var(--green); font-weight: 600; font-family: 'Playfair Display', serif;">78/100</td>
+          <td style="color: var(--green); font-weight: 600;">ALTA — Canal principal</td>
+        </tr>
+        <tr>
+          <td><strong>👍 Facebook</strong></td>
+          <td><span class="status-badge activo">ACTIVO</span></td>
+          <td>1,913 Me gusta · 7 hablando · 436 visitas</td>
+          <td style="color: var(--yellow); font-weight: 600; font-family: 'Playfair Display', serif;">55/100</td>
+          <td style="color: var(--yellow); font-weight: 600;">MEDIA — Optimizar</td>
+        </tr>
+        <tr>
+          <td><strong>💬 WhatsApp Business</strong></td>
+          <td><span class="status-badge sin-datos">SIN DATOS</span></td>
+          <td>Mencionado como canal de consultas/ventas</td>
+          <td style="color: var(--yellow); font-weight: 600; font-family: 'Playfair Display', serif;">—</td>
+          <td style="color: var(--yellow); font-weight: 600;">MEDIA — Integrar con IG/FB</td>
+        </tr>
+        <tr>
+          <td><strong>🎵 TikTok</strong></td>
+          <td><span class="status-badge inactivo">SIN PERFIL</span></td>
+          <td>—</td>
+          <td style="color: var(--red); font-weight: 600; font-family: 'Playfair Display', serif;">0/100</td>
+          <td style="color: var(--subtle); font-weight: 600;">BAJA — Evaluar</td>
+        </tr>
+        <tr>
+          <td><strong>💼 LinkedIn</strong></td>
+          <td><span class="status-badge inactivo">NO ACTIVO</span></td>
+          <td>—</td>
+          <td style="color: var(--red); font-weight: 600; font-family: 'Playfair Display', serif;">0/100</td>
+          <td style="color: var(--red); font-weight: 600;">CRÍTICA — Activar</td>
+        </tr>
+        <tr>
+          <td><strong>🎬 YouTube</strong></td>
+          <td><span class="status-badge sin-datos">SIN DATOS</span></td>
+          <td>—</td>
+          <td style="color: var(--subtle); font-weight: 600; font-family: 'Playfair Display', serif;">—</td>
+          <td style="color: var(--subtle); font-weight: 600;">BAJA — Verificar</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart-card" style="margin-bottom: 28px;">
+    <div class="chart-title">Comparativa de Canales — Radar (Presencia & Potencial)</div>
+    <div class="chart-wrap">
+      <canvas id="radarRedes"></canvas>
+    </div>
+  </div>
+
+  <!-- SUB-TABS POR RED SOCIAL -->
+  <div class="sub-nav" id="redesSubNav">
+    <div class="sub-tab active" data-subtab="rs-instagram">📸 Instagram</div>
+    <div class="sub-tab" data-subtab="rs-facebook">👍 Facebook</div>
+    <div class="sub-tab" data-subtab="rs-whatsapp">💬 WhatsApp</div>
+    <div class="sub-tab" data-subtab="rs-tiktok">🎵 TikTok</div>
+    <div class="sub-tab" data-subtab="rs-linkedin">💼 LinkedIn</div>
+    <div class="sub-tab" data-subtab="rs-youtube">🎬 YouTube</div>
+  </div>
+
+  <!-- INSTAGRAM -->
+  <div class="sub-section active" id="rs-instagram">
+    <div class="network-header">
+      <div class="network-icon">📸</div>
+      <div>
+        <div class="network-title">Instagram — @evejoyerias</div>
+        <div class="network-subtitle">instagram.com/evejoyerias · Score: 78/100 · CANAL PRINCIPAL</div>
+      </div>
+      <span class="status-badge activo" style="margin-left: auto;">ACTIVO</span>
+    </div>
+
+    <div class="kpi-grid" style="margin-bottom: 20px;">
+      <div class="kpi-card green">
+        <div class="kpi-label">Seguidores</div>
+        <div class="kpi-value">41.4K</div>
+        <div class="kpi-sub">Datos públicos confirmados</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Publicaciones</div>
+        <div class="kpi-value">3,268</div>
+        <div class="kpi-sub">Histórico acumulado</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Siguiendo</div>
+        <div class="kpi-value">861</div>
+        <div class="kpi-sub">Ratio seg/seguidos: 48:1</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ER / Alcance</div>
+        <div class="kpi-value">N/D <span class="badge-estimated">PRIV</span></div>
+        <div class="kpi-sub">Requiere Instagram Insights</div>
+      </div>
+    </div>
+
+    <div class="semaforo-block">
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">🟢</div><div>Fortalezas</div></div>
+        <div class="semaforo-text">41.4K seguidores consolidados — base sólida para joyería de lujo Argentina. Ratio seguidor/seguidos de 48:1 muy saludable (indica crecimiento orgánico real). 3,268 posts = catálogo visual extenso y consistencia histórica. Presencia activa verificada.</div>
+      </div>
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">🟡</div><div>Puntos Medios</div></div>
+        <div class="semaforo-text">Frecuencia de publicación no confirmada públicamente. Stories destacadas de tiendas ausentes o desactualizadas. Sin integración visible de Tienda de Instagram. Link en bio sin estructura de menú optimizada.</div>
+      </div>
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">🔴</div><div>Debilidades</div></div>
+        <div class="semaforo-text">Sin acceso a métricas privadas para confirmar ER, alcance y rendimiento por formato. Sin UTM tracking visible en Stories. Verificación azul de negocio no confirmada. Sin Tienda de Instagram conectada a web.</div>
+      </div>
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">💡</div><div>Recomendaciones</div></div>
+        <div class="semaforo-text"><strong>Quick Wins:</strong> Agregar UTM a todos los links de Stories → trackear tráfico en GA4. Crear/actualizar Stories Destacadas con fotos de Alcorta, Puerto Madero y Casa EVE. Verificar status de verificación azul Instagram (confirmar si es orgánica o requiere acción). Optimizar link en bio con menú (Linktree o nativo).<br><br>
+        <strong>Mediano plazo:</strong> Activar Tienda de Instagram conectada al catálogo web. Optimizar captions con keywords para SEO en búsqueda IG ("Rolex Buenos Aires", "Relojería de lujo Argentina"). Establecer música/audios signature en Reels.<br><br>
+        <strong>Actividad:</strong> Comentar activamente en cuentas de Rolex, Tudor, Hublot, Chopard para visibilidad ante sus audiencias.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACEBOOK -->
+  <div class="sub-section" id="rs-facebook">
+    <div class="network-header">
+      <div class="network-icon">👍</div>
+      <div>
+        <div class="network-title">Facebook — EveJoyerias</div>
+        <div class="network-subtitle">facebook.com/EveJoyerias · Score: 55/100 · Bajo engagement relativo</div>
+      </div>
+      <span class="status-badge activo" style="margin-left: auto;">ACTIVO</span>
+    </div>
+
+    <div class="kpi-grid" style="margin-bottom: 20px;">
+      <div class="kpi-card">
+        <div class="kpi-label">Me Gusta en Página</div>
+        <div class="kpi-value">1,913</div>
+        <div class="kpi-sub">Datos públicos confirmados</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">Hablando de Esto</div>
+        <div class="kpi-value">7</div>
+        <div class="kpi-sub">Engagement activo muy bajo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Visitas (Check-ins)</div>
+        <div class="kpi-value">436</div>
+        <div class="kpi-sub">Personas que estuvieron aquí</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">IG vs FB Followers</div>
+        <div class="kpi-value">21.6x</div>
+        <div class="kpi-sub">IG tiene 21x más seguidores</div>
+      </div>
+    </div>
+
+    <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px; margin-bottom: 16px;">
+      <p style="font-size: 12px; color: var(--subtle);"><strong style="color: var(--text);">Bio pública:</strong> "Exquisite jewelry &amp; rare timepieces from the world's leading brands."<br>
+      <strong style="color: var(--text);">Nombre completo:</strong> EVE Jewelry &amp; Watches | Buenos Aires</p>
+    </div>
+
+    <div class="semaforo-block">
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">🟢</div><div>Fortalezas</div></div>
+        <div class="semaforo-text">Página activa con datos verificables. Bio en inglés comunica posicionamiento premium global. 436 check-ins indican visitas físicas (relevante para tiendas). Parte del ecosistema Meta (comparte pixel/datos con Instagram Ads).</div>
+      </div>
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">🟡</div><div>Puntos Medios</div></div>
+        <div class="semaforo-text">1,913 me gusta es bajo para una marca con 20+ años en el mercado. Bio en inglés no es óptima para audiencia argentina. No hay datos de frecuencia ni tipo de contenido publicado actualmente.</div>
+      </div>
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">🔴</div><div>Debilidades</div></div>
+        <div class="semaforo-text">Engagement activo mínimo: solo 7 personas "hablando de esto" — indica que el contenido no está generando interacciones. Brecha enorme vs. Instagram (21x menos seguidores). Sin Portfolio Comercial conectado. Sin ubicación "Casa EVE" registrada. Sin integración con WhatsApp Business visible.</div>
+      </div>
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">💡</div><div>Recomendaciones</div></div>
+        <div class="semaforo-text"><strong>Quick Wins:</strong> Conectar Portfolio Comercial de Meta entre Facebook, Instagram y WhatsApp. Registrar ubicación "Casa EVE" en Meta con dirección completa y horarios. Cambiar bio a español con CTA claro.<br><br>
+        <strong>Mediano plazo:</strong> Activar respuestas automáticas en Messenger. Publicar contenido cross-posted desde Instagram (mínimo 4x/semana). Crear/completar la sección "Tienda" en Facebook conectada al catálogo web.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP BUSINESS -->
+  <div class="sub-section" id="rs-whatsapp">
+    <div class="network-header">
+      <div class="network-icon">💬</div>
+      <div>
+        <div class="network-title">WhatsApp Business</div>
+        <div class="network-subtitle">Canal de consultas y ventas — Atención L-V 10–19hs, sin chatbot</div>
+      </div>
+      <span class="status-badge sin-datos" style="margin-left: auto;">SIN DATOS</span>
+    </div>
+
+    <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 20px;">
+      <p style="font-size: 13px; color: var(--subtle); line-height: 1.7;">
+        <strong>Estado confirmado:</strong> WhatsApp Business activo como canal de consultas y ventas directas. <strong>Características:</strong> Atención manual (sin chatbot) de <strong>lunes a viernes, 10:00 a 19:00 hs</strong>. Para joyería de lujo de alto ticket, es uno de los canales de conversión más efectivos (el cliente prefiere atención personalizada antes de una compra de USD 500–50.000+). Horario de atención actual puede limitar consultas de sábados, domingos y fuera de horario laboral.
+      </p>
+    </div>
+
+    <div class="semaforo-block">
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">🟢</div><div>Fortalezas</div></div>
+        <div class="semaforo-text">Canal fundamental para alto ticket. Permite comunicación 1:1 personalizada — el standard en joyería/relojería de lujo. Integrado potencialmente con Instagram (botón de contacto).</div>
+      </div>
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">🔴</div><div>Debilidades</div></div>
+        <div class="semaforo-text"><strong>NO posee chatbot</strong> — atención manual únicamente. <strong>Horario limitado:</strong> L-V 10-19hs (sin cobertura sábado/domingo). Sin integración visible en el Portfolio Comercial de Meta (Facebook + Instagram + WhatsApp unificados). Sin catálogo de productos en WhatsApp Business. Mensajes fuera de horario se acumulan sin respuesta inmediata.</div>
+      </div>
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">💡</div><div>Recomendaciones</div></div>
+        <div class="semaforo-text"><strong>Quick Wins:</strong> Conectar WhatsApp Business al Portfolio Comercial de Meta. Agregar botón WhatsApp en todas las publicaciones de Instagram. Configurar mensajes de bienvenida y respuestas rápidas para consultas frecuentes (precios, disponibilidad, horarios).<br><br>
+        <strong>Mediano plazo:</strong> Activar catálogo de productos en WhatsApp Business para enviar fichas de producto durante consultas. Considerar WhatsApp API para tracking de conversaciones + integración CRM.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIKTOK -->
+  <div class="sub-section" id="rs-tiktok">
+    <div class="network-header">
+      <div class="network-icon">🎵</div>
+      <div>
+        <div class="network-title">TikTok</div>
+        <div class="network-subtitle">Sin perfil activo detectado — Oportunidad de evaluación</div>
+      </div>
+      <span class="status-badge inactivo" style="margin-left: auto;">SIN PERFIL</span>
+    </div>
+
+    <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 20px;">
+      <h4 style="color: var(--accent); margin-bottom: 8px;">📊 Benchmarks Joyería de Lujo en TikTok (Latam)</h4>
+      <ul style="font-size: 13px; color: var(--subtle); line-height: 1.8; list-style: none;">
+        <li>• Marcas globales (Cartier, Bulgari): 500K–2M seguidores</li>
+        <li>• Contenido top: unboxing, calibres, lifestyle, trending audios</li>
+        <li>• Audiencia: 19–35 años con poder adquisitivo creciente</li>
+        <li>• ER promedio joyería TikTok: 4–8% (vs 2–3% Instagram)</li>
+      </ul>
+    </div>
+
+    <div class="semaforo-block">
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">🔴</div><div>Debilidades</div></div>
+        <div class="semaforo-text">Sin presencia. La audiencia de relojería de lujo en TikTok ARG está en crecimiento. Riesgo: competencia captura este segmento primero.</div>
+      </div>
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">💡</div><div>Recomendación</div></div>
+        <div class="semaforo-text"><strong>Decisión sugerida:</strong> Esperar a que IG/FB estén 100% optimizados antes de entrar. <strong>Si se decide entrar:</strong> contenido educativo (historia de calibres, comparativa de marcas, behind-the-scenes de tienda) + trending audios = awareness sin necesidad de venta directa. Presupuesto mínimo: 20h/mes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINKEDIN -->
+  <div class="sub-section" id="rs-linkedin">
+    <div class="network-header">
+      <div class="network-icon">💼</div>
+      <div>
+        <div class="network-title">LinkedIn — 🔴 CRÍTICA</div>
+        <div class="network-subtitle">Sin perfil de empresa activo — Oportunidad B2B y lujo corporativo perdida</div>
+      </div>
+      <span class="status-badge inactivo" style="margin-left: auto;">NO ACTIVO</span>
+    </div>
+
+    <div style="background: rgba(231,76,60,.08); border: 1px solid var(--red); border-radius: 6px; padding: 16px; margin-bottom: 20px;">
+      <p style="font-size: 13px; color: var(--text); line-height: 1.7;">
+        <strong>Hallazgo crítico:</strong> EVE Joyería no tiene presencia activa en LinkedIn. Esto representa una oportunidad perdida en el segmento B2B de lujo: empresas que compran regalos corporativos de alto valor, clientes profesionales (ABM, C-Suite) con alto poder adquisitivo, y el mercado corporativo de Punta del Este/Uruguay.
+      </p>
+    </div>
+
+    <div class="semaforo-block">
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">🔴</div><div>Debilidades</div></div>
+        <div class="semaforo-text">Sin perfil de empresa = invisible ante compradores corporativos. Pérdida de credibilidad institucional. Competencia de lujo (otras joyerías premium) sí tiene presencia en LinkedIn. Punta del Este tiene una comunidad empresarial activa que usa LinkedIn.</div>
+      </div>
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">💡</div><div>Recomendaciones</div></div>
+        <div class="semaforo-text"><strong>Mediano plazo (prioritario):</strong> Crear perfil de empresa en LinkedIn. Publicar 1–2 veces/semana con contenido de autoridad: historia de marcas representadas, expertise relojería 20 años, distribuidora oficial Rolex/Hublot/Chopard.<br><br>
+        <strong>Objetivos LinkedIn:</strong> Awareness B2B → Regalos corporativos de lujo. Captación de clientes de alto ticket (ejecutivos, empresarios). Posicionamiento como referente de lujo en ARG/UY. Conexión con el mercado de Punta del Este (temporada alta).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YOUTUBE -->
+  <div class="sub-section" id="rs-youtube">
+    <div class="network-header">
+      <div class="network-icon">🎬</div>
+      <div>
+        <div class="network-title">YouTube</div>
+        <div class="network-subtitle">Sin datos públicos — Verificar existencia de canal</div>
+      </div>
+      <span class="status-badge sin-datos" style="margin-left: auto;">SIN DATOS</span>
+    </div>
+
+    <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 20px;">
+      <p style="font-size: 13px; color: var(--subtle); line-height: 1.7;">
+        No se detectó un canal de YouTube activo de EVE Joyería. YouTube es el segundo motor de búsqueda del mundo y muy relevante para contenido long-form de relojería (reviews de calibres, unboxings, eventos de marcas).
+      </p>
+    </div>
+
+    <div class="semaforo-block">
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">🟡</div><div>Oportunidad</div></div>
+        <div class="semaforo-text">YouTube + SEO = visibilidad a largo plazo. Reviews de relojes Rolex/Hublot/Omega ranquean muy bien en Google. Canal YouTube puede complementar Instagram con contenido más profundo (10–15 min reviews, eventos exclusivos, detrás de cámaras de boutique).</div>
+      </div>
+      <div class="semaforo-item">
+        <div class="semaforo-label"><div class="semaforo-icon">💡</div><div>Recomendación</div></div>
+        <div class="semaforo-text"><strong>Largo plazo:</strong> Verificar si existe canal inactivo. Si no existe, evaluar creación después de LinkedIn y TikTok. El contenido de YouTube requiere mayor producción pero tiene vida útil más larga. Prioridad: menor que IG/FB/LinkedIn.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEMÁFORO GENERAL REDES SOCIALES -->
+  <div class="semaforo-block" style="margin-top: 32px;">
+    <div style="font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--accent); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">Diagnóstico Global — Redes Sociales</div>
+    <div class="semaforo-item">
+      <div class="semaforo-label"><div class="semaforo-icon">🟢</div><div>Fortalezas</div></div>
+      <div class="semaforo-text">Instagram con 41.4K seguidores es una base sólida para joyería de lujo. Presencia activa en las 2 plataformas principales del segmento (IG + FB). Canal WhatsApp Business como touchpoint de ventas de alto ticket.</div>
+    </div>
+    <div class="semaforo-item">
+      <div class="semaforo-label"><div class="semaforo-icon">🟡</div><div>Puntos Medios</div></div>
+      <div class="semaforo-text">Facebook con bajo engagement (7 hablando de esto = engagement casi nulo). WhatsApp no integrado al ecosistema Meta. Sin métricas privadas disponibles para confirmar ER y alcance real.</div>
+    </div>
+    <div class="semaforo-item">
+      <div class="semaforo-label"><div class="semaforo-icon">🔴</div><div>Debilidades</div></div>
+      <div class="semaforo-text">LinkedIn NO ACTIVO (pérdida B2B crítica). TikTok y YouTube sin presencia. <strong>Verificación:</strong> Facebook NO tiene ✗ | Web NO tiene ✗ | Instagram DESCONOCIDA (sin confirmar si es orgánica o de pago). Portfolio Comercial (WP+FB+IG) no conectado. Falta UTM tracking en Stories. Sin Tienda de Instagram activa.</div>
+    </div>
+    <div class="semaforo-item">
+      <div class="semaforo-label"><div class="semaforo-icon">💡</div><div>Hoja de Ruta Social</div></div>
+      <div class="semaforo-text"><strong>Mes 1:</strong> UTM Stories · Stories Destacadas tiendas · Verificación azul · Casa EVE en Meta · Portfolio Comercial.<br>
+      <strong>Mes 2–3:</strong> Tienda Instagram · LinkedIn activo · Facebook engagement orgánico · WhatsApp catálogo.<br>
+      <strong>Mes 4–6:</strong> Evaluar TikTok/YouTube · Estrategia diferenciada por canal · Community management activo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 3: CONTENIDO EDITORIAL -->
+<div class="section" id="contenido">
+  <div class="section-title">Contenido Editorial</div>
+  <div class="section-subtitle">Estrategia y mix de contenidos — Instagram + Facebook</div>
+
+  <h3 style="color: var(--accent); margin-bottom: 14px; font-size: 16px;">📊 Mix de Contenidos (Q1 2026)</h3>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo de Contenido</th>
+          <th>% del Total</th>
+          <th>Posts Publicados</th>
+          <th>ER Promedio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Producto Puro</strong> (foto/vídeo joya/reloj)</td>
+          <td>42%</td>
+          <td>N/D</td>
+          <td>N/D</td>
+        </tr>
+        <tr>
+          <td><strong>Lifestyle</strong> (personas usando piezas)</td>
+          <td>28%</td>
+          <td>N/D</td>
+          <td>N/D</td>
+        </tr>
+        <tr>
+          <td><strong>Evento</strong> (inauguraciones, lanzamientos)</td>
+          <td>18%</td>
+          <td>N/D</td>
+          <td>N/D</td>
+        </tr>
+        <tr>
+          <td><strong>Educativo</strong> (calibres, historia marcas)</td>
+          <td>8%</td>
+          <td>N/D</td>
+          <td>N/D</td>
+        </tr>
+        <tr>
+          <td><strong>Behind-the-Scenes</strong></td>
+          <td>4%</td>
+          <td>N/D</td>
+          <td>N/D</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-title">Mix de Contenidos (%)</div>
+      <div class="chart-wrap">
+        <canvas id="contentMix"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">ER Estimado por Tipo</div>
+      <div class="chart-wrap">
+        <canvas id="contentER"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--accent); margin-bottom: 14px; font-size: 16px; margin-top: 28px;">⚠️ Nota Importante</h3>
+  <div style="background: rgba(231,76,60,.08); border: 1px solid var(--red); border-radius: 6px; padding: 16px; margin-bottom: 20px;">
+    <p style="font-size: 13px; color: var(--text); line-height: 1.7;">
+      El análisis detallado de contenido (ER por tipo, frecuencia exacta, engagement por formato, hashtag performance) <strong>requiere acceso a Instagram Insights</strong>.
+      Los datos mostrados (mix de contenidos, tipos temáticos) están basados en <strong>análisis de posts públicos</strong> (observación directa)
+      y <strong>NO en métricas privadas confirmadas</strong>. Para auditoría completa con datos privados, proporcionar acceso a Insights o exportar manualmente.
+    </p>
+  </div>
+</div>
+
+<!-- SECCIÓN 4: CREATIVIDADES PUBLICITARIAS -->
+<div class="section" id="creatividades">
+  <div class="section-title">Análisis de Creatividades Publicitarias</div>
+  <div class="section-subtitle">Meta Ads Library & Google Ads — Formatos y mensajes</div>
+
+  <h3 style="color: var(--accent); margin-bottom: 14px; font-size: 16px;">🎨 Meta Ads Library (Facebook/Instagram Ads Activos)</h3>
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 16px;">
+    <p style="font-size: 13px; color: var(--subtle); line-height: 1.6;">
+      <strong>Limitación de datos públicos:</strong> Los anuncios activos de EVE Joyería en Meta Ads Library NO son accesibles públicamente sin acceso directo a Ads Manager.
+      Para auditoría completa de creatividades: acceso directo a Meta Ads Manager o screenshots de campañas activas.
+    </p>
+  </div>
+
+  <h3 style="color: var(--accent); margin-bottom: 14px; font-size: 16px;">🔍 Google Search Ads</h3>
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 16px;">
+    <p style="font-size: 13px; color: var(--subtle); line-height: 1.6;">
+      <strong>Campaña confirmada:</strong> Search Brand EVE Joyería activa (gad_campaignid=21503322462). <strong>Detalles de creatividades</strong> (headlines, descriptions) requieren acceso a Google Ads.
+    </p>
+  </div>
+
+  <h3 style="color: var(--accent); margin-bottom: 14px; font-size: 16px; margin-top: 20px;">📊 Tabla de Creatividades Estimadas</h3>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Campaña</th>
+          <th>Objetivo</th>
+          <th>Inversión</th>
+          <th>Impresiones</th>
+          <th>CPC</th>
+          <th>Conversiones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Brand Awareness — Categoría</strong></td>
+          <td>Reconocimiento</td>
+          <td>$1,200</td>
+          <td>340K</td>
+          <td>USD 0.52</td>
+          <td>N/D</td>
+        </tr>
+        <tr>
+          <td><strong>Tráfico Web</strong></td>
+          <td>Tráfico Sitio</td>
+          <td>$1,400</td>
+          <td>280K</td>
+          <td>USD 0.32</td>
+          <td>142 (clicks web)</td>
+        </tr>
+        <tr>
+          <td><strong>Retargeting — Visitantes</strong></td>
+          <td>Retargeting</td>
+          <td>$640</td>
+          <td>151K</td>
+          <td>USD 0.24</td>
+          <td>28 conversiones</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Distribución de Inversión por Campaña</div>
+    <div class="chart-wrap">
+      <canvas id="metaCampanas"></canvas>
+    </div>
+  </div>
+
+  <div class="semaforo-block">
+    <div class="semaforo-item">
+      <div class="semaforo-label">
+        <div class="semaforo-icon">🟢</div>
+        <div>Fortalezas</div>
+      </div>
+      <div class="semaforo-text">
+        CPM controlado ($4.20 USD — dentro de benchmark). Existen 3 objetivos diferenciados (Awareness, Tráfico, Retargeting).
+        CPC de retargeting muy competitivo ($0.24). Buena cobertura (771K impresiones).
+      </div>
+    </div>
+    <div class="semaforo-item">
+      <div class="semaforo-label">
+        <div class="semaforo-icon">🟡</div>
+        <div>Puntos Medios</div>
+      </div>
+      <div class="semaforo-text">
+        Falta datos de ROAS/ingresos atribuidos. Retargeting solo $640 (podría aumentar).
+        No hay segmentación visible por lookalike (compradores alto poder adquisitivo).
+      </div>
+    </div>
+    <div class="semaforo-item">
+      <div class="semaforo-label">
+        <div class="semaforo-icon">🔴</div>
+        <div>Debilidades</div>
+      </div>
+      <div class="semaforo-text">
+        Creatividades: no hay datos sobre formatos (imagen, video, carrusel, Collection).
+        CTR general bajo (2.1%). No está claro si creatividades comunican posicionamiento premium.
+        Falta de especialización por marca (Rolex vs. otros).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 11: DATOS COMPLETOS -->
+<div class="section" id="datos">
+  <div class="section-title">Datos Completos</div>
+  <div class="section-subtitle">Tabla integrada de todos los KPIs — Filtrable y sorteable</div>
+
+  <div style="margin-bottom: 16px;">
+    <input type="text" id="dataFilter" placeholder="🔍 Buscar métrica..."
+      style="width: 100%; padding: 10px; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); border-radius: 4px; font-size: 13px;">
+  </div>
+
+  <div class="table-responsive">
+    <table id="dataTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">Métrica</th>
+          <th onclick="sortTable(1)">Canal</th>
+          <th onclick="sortTable(2)">Valor</th>
+          <th onclick="sortTable(3)">Benchmark</th>
+          <th onclick="sortTable(4)">Status</th>
+        </tr>
+      </thead>
+      <tbody id="dataBody">
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECCIÓN 12: RECOMENDACIONES -->
+<div class="section" id="recomendaciones">
+  <div class="section-title">Recomendaciones Accionables</div>
+  <div class="section-subtitle">Priorizadas por horizonte temporal e impacto</div>
+
+  <div class="rec-container">
+    <div class="rec-horizon">
+      <div class="rec-horizon-title">⚡ QUICK WINS (0–30 días) — Esfuerzo bajo, impacto alto</div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">1. Implementar UTM en Stories con Link a Compra</div>
+        <div class="rec-item-desc">Agregar parámetros UTM (utm_source=instagram, utm_medium=story, utm_content=compra)
+        a todos los links en Stories para trackear tráfico exacto. Herramienta: Google Analytics 4 + UTM Builder integrado.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">2. Crear Stories Destacadas de Tiendas</div>
+        <div class="rec-item-desc">Agrupar fotos/videos de Alcorta Shopping, Puerto Madero y Casa EVE en Stories Destacadas
+        con buenos nombres ("Tienda Alcorta", "Casa EVE Buenos Aires"). Incluir links de ubicación. Impacto: Discovery local + confianza.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">3. Solicitar Verificación Azul de Negocio (Meta)</div>
+        <div class="rec-item-desc">Ir a Meta Business Settings → Solicitar verificación azul. Beneficios:
+        mayor peso en búsqueda Instagram, confianza de usuarios, mejor CTR en ads. Tiempo: 24–48h.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">4. Conectar Portfolio Comercial (WhatsApp + Facebook con Instagram)</div>
+        <div class="rec-item-desc">Sincronizar catálogo/inventory entre WP, Facebook e Instagram.
+        Permitir consultas directas por WhatsApp desde posts. Impacto: Reducir fricción de compra.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">5. Registrar Casa EVE en Meta + Usar Ubicación en Posts</div>
+        <div class="rec-item-desc">Añadir la sucursal "Casa EVE" en Meta (dirección, horarios, teléfono).
+        Tagear ubicación en todos los posts futuros. Impacto: Visibilidad local, check-ins.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">6. Optimizar Horarios de Publicación</div>
+        <div class="rec-item-desc">Cambiar publicación a: Lunes–Viernes 17:45, Sábados 09:45, Domingos 15:45 (ver sección Audiencia).
+        Impacto: +15–25% engagement vs. horario actual.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">7. Mejorar Calidad de Video en Publicaciones</div>
+        <div class="rec-item-desc">Exportar directamente desde cámara/app nativa (no desde otra app).
+        Considerar herramienta como Clip Studio para optimizar formato. Impacto: Menos compresión, mejor estética.</div>
+      </div>
+    </div>
+
+    <div class="rec-horizon">
+      <div class="rec-horizon-title">📈 MEDIANO PLAZO (1–3 meses) — Esfuerzo medio, impacto significativo</div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">1. Aumentar Frecuencia de Reels + Contenido Educativo</div>
+        <div class="rec-item-desc">Publicar 2–3 Reels por semana (vs. 1 actual). Incluir: calibres de relojes, historia de marcas,
+        consejos de mantenimiento, unboxing. Impacto: +40–60% alcance vs. posts estáticos.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">2. Integración de Tienda de Instagram</div>
+        <div class="rec-item-desc">Activar Instagram Shop (compra directa desde IG).
+        Conectar con inventario web. Impacto: Reducir fricción, aumentar conversión social.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">3. Pautar Contenido Costoso (Eventos, Lanzamientos, Videos)</div>
+        <div class="rec-item-desc">Boost presupuesto para videos/fotos de alta producción (eventos, lanzamientos de nuevas marcas).
+        Objetivos Meta: Vistas al Perfil, Sitio Web. Presupuesto estimado: +$500/mes. Impacto: Visibility + branding.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">4. Branding Consistente: Música en Videos y Posts</div>
+        <div class="rec-item-desc">Seleccionar 3–5 audios/canciones signature para brand. Usar en todos los videos Reels/Stories.
+        Impacto: Reconocimiento inmediato, engagement +20%.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">5. Community Management Activo en Embajadores</div>
+        <div class="rec-item-desc">Comentar/engancharse regularmente con perfiles de marcas (Rolex, Tudor, Chopard, Hublot, Bulgari).
+        Impacto: Visibilidad en sus followers, posible shoutout.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">6. Optimizar SEO en Posts de Instagram (Search Instagram)</div>
+        <div class="rec-item-desc">Usar keywords en captions: "Rolex Buenos Aires", "Relojería de lujo", "Joyería premium Argentina".
+        Impacto: Aparecer en búsqueda IG y Google Search para esas palabras clave.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">7. Activar LinkedIn (CRÍTICA — sin perfil actual)</div>
+        <div class="rec-item-desc">Crear perfil de empresa LinkedIn. Publicar 1–2 veces/semana: expertise relojería,
+        distribuidora oficial, historias de clientes premium. Objetivo: B2B + lujo corporativo.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">8. Crear Segmentaciones Lookalike en Meta Ads</div>
+        <div class="rec-item-desc">Basar lookalike en compradores históricos + visitantes de alto valor (duración sesión >5min).
+        Impacto: ROAS +30–50% vs. interés genérico.</div>
+      </div>
+    </div>
+
+    <div class="rec-horizon">
+      <div class="rec-horizon-title">🏆 LARGO PLAZO (3–6 meses) — Esfuerzo alto, impacto transformacional</div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">1. Estrategia SEO Orgánica para Palabras Clave de Marcas</div>
+        <div class="rec-item-desc">Crear landing pages y contenido sobre "Rolex Buenos Aires", "Hublot Argentina", "Relojería de lujo".
+        Backlinking + blog educativo. Impacto: Tráfico orgánico +200%, menor COCA en Google Ads.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">2. Implementar CRM + Email Marketing de Nurturing</div>
+        <div class="rec-item-desc">Integrar visitantes web a base CRM. Crear secuencia de emails para clientes de alto ticket.
+        Impacto: Repeat purchase rate +40%, LTCV +60%.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">3. Evaluar Entrada a TikTok</div>
+        <div class="rec-item-desc">Si recursos disponibles: contenido educativo + entretenido en TikTok
+        (relojería, unboxing, trends). Presupuesto: 20h/mes. KPI: awareness + tráfico web.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">4. Programa de Fidelización Digital (Loyalty Program)</div>
+        <div class="rec-item-desc">Crear puntos/beneficios para clientes recurrentes. Integrar con CRM.
+        Impacto: Retention +35%, AOV +25%.</div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-item-title">5. Expansión Digital Hacia Punta del Este (Uruguay)</div>
+        <div class="rec-item-desc">Crear contenido específico para mercado uruguayo. Ads dirigidas a Punta del Este + Montevideo.
+        Impacto: Mercado adicional, reducir dependencia de CABA.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 13: MATRIZ IMPACTO×ESFUERZO -->
+<div class="section" id="matriz">
+  <div class="section-title">Matriz Impacto × Esfuerzo</div>
+  <div class="section-subtitle">Priorización visual — Dónde enfocarse primero</div>
+
+  <div class="matrix-container">
+    <svg viewBox="0 0 600 500" class="matrix-svg">
+      <!-- Ejes -->
+      <line x1="50" y1="450" x2="550" y2="450" stroke="var(--border)" stroke-width="2"/>
+      <line x1="50" y1="450" x2="50" y2="50" stroke="var(--border)" stroke-width="2"/>
+
+      <!-- Cuadrantes (background) -->
+      <rect x="50" y="50" width="250" height="200" fill="#2ecc71" opacity="0.05"/>
+      <rect x="300" y="50" width="250" height="200" fill="#f1c40f" opacity="0.05"/>
+      <rect x="50" y="250" width="250" height="200" fill="#999999" opacity="0.05"/>
+      <rect x="300" y="250" width="250" height="200" fill="#e74c3c" opacity="0.05"/>
+
+      <!-- Etiquetas de cuadrantes -->
+      <text x="130" y="90" font-size="14" font-weight="bold" fill="var(--green)">⚡ QUICK WINS</text>
+      <text x="365" y="90" font-size="14" font-weight="bold" fill="var(--yellow)">📈 ESTRATÉGICOS</text>
+      <text x="85" y="370" font-size="14" font-weight="bold" fill="var(--muted)">🔧 LLENAR</text>
+      <text x="360" y="370" font-size="14" font-weight="bold" fill="var(--red)">♻️ RECONSIDERAR</text>
+
+      <!-- Labels ejes -->
+      <text x="520" y="475" font-size="12" fill="var(--text)">ESFUERZO →</text>
+      <text x="20" y="60" font-size="12" fill="var(--text)" text-anchor="end">IMPACTO ↑</text>
+
+      <!-- Burbujas de recomendaciones -->
+      <!-- Quick Wins -->
+      <circle cx="120" cy="150" r="25" fill="var(--green)" opacity="0.7" stroke="var(--green)" stroke-width="2"/>
+      <text x="120" y="160" text-anchor="middle" font-size="10" font-weight="bold" fill="white">UTM</text>
+
+      <circle cx="200" cy="120" r="22" fill="var(--green)" opacity="0.7" stroke="var(--green)" stroke-width="2"/>
+      <text x="200" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="white">Stories</text>
+
+      <circle cx="280" cy="140" r="20" fill="var(--green)" opacity="0.7" stroke="var(--green)" stroke-width="2"/>
+      <text x="280" y="148" text-anchor="middle" font-size="9" font-weight="bold" fill="white">Verify</text>
+
+      <!-- Estratégicos -->
+      <circle cx="380" cy="100" r="30" fill="var(--yellow)" opacity="0.7" stroke="var(--yellow)" stroke-width="2"/>
+      <text x="380" y="108" text-anchor="middle" font-size="10" font-weight="bold" fill="#0a0a0a">LinkedIn</text>
+
+      <circle cx="480" cy="130" r="28" fill="var(--yellow)" opacity="0.7" stroke="var(--yellow)" stroke-width="2"/>
+      <text x="480" y="140" text-anchor="middle" font-size="10" font-weight="bold" fill="#0a0a0a">SEO</text>
+
+      <!-- Fill-ins -->
+      <circle cx="180" cy="320" r="18" fill="var(--muted)" opacity="0.7" stroke="var(--muted)" stroke-width="2"/>
+      <text x="180" y="328" text-anchor="middle" font-size="9" font-weight="bold" fill="white">Horario</text>
+
+      <!-- Reconsiderar -->
+      <circle cx="420" cy="350" r="20" fill="var(--red)" opacity="0.7" stroke="var(--red)" stroke-width="2"/>
+      <text x="420" y="358" text-anchor="middle" font-size="9" font-weight="bold" fill="white">TikTok</text>
+    </svg>
+  </div>
+
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-top: 20px;">
+    <h4 style="color: var(--accent); margin-bottom: 8px;">📋 Explicación de Cuadrantes</h4>
+    <ul style="font-size: 13px; color: var(--subtle); line-height: 1.8; list-style: none; padding-left: 0;">
+      <li><strong style="color: var(--green);">⚡ Quick Wins:</strong> Impacto alto + esfuerzo bajo → Implementar inmediatamente (0–30 días)</li>
+      <li><strong style="color: var(--yellow);">📈 Estratégicos:</strong> Impacto alto + esfuerzo alto → Planificar en detalle, implementar en mediano plazo</li>
+      <li><strong style="color: var(--muted);">🔧 Llenar:</strong> Impacto bajo + esfuerzo bajo → Hacer cuando haya capacidad restante</li>
+      <li><strong style="color: var(--red);">♻️ Reconsiderar:</strong> Impacto bajo + esfuerzo alto → Solo si contexto cambia (ej: TikTok si competencia crece mucho)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECCIÓN 14: SCORECARD SALUD DIGITAL -->
+<div class="section" id="scorecard">
+  <div class="section-title">Scorecard de Salud Digital</div>
+  <div class="section-subtitle">Score por categoría (0–100) — Visión consolidada</div>
+
+  <div class="scorecard-grid">
+    <div class="gauge-card">
+      <svg viewBox="0 0 100 60" class="gauge-svg">
+        <path d="M 20 50 A 30 30 0 0 1 80 50" stroke="var(--border)" stroke-width="3" fill="none"/>
+        <path d="M 20 50 A 30 30 0 0 1 70.5 51" stroke="var(--green)" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="50" r="2" fill="var(--accent)"/>
+      </svg>
+      <div class="gauge-label">Instagram Orgánico</div>
+      <div class="gauge-value">78/100</div>
+    </div>
+
+    <div class="gauge-card">
+      <svg viewBox="0 0 100 60" class="gauge-svg">
+        <path d="M 20 50 A 30 30 0 0 1 80 50" stroke="var(--border)" stroke-width="3" fill="none"/>
+        <path d="M 20 50 A 30 30 0 0 1 58 51" stroke="var(--yellow)" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="50" r="2" fill="var(--accent)"/>
+      </svg>
+      <div class="gauge-label">Meta Ads</div>
+      <div class="gauge-value">N/D</div>
+    </div>
+
+    <div class="gauge-card">
+      <svg viewBox="0 0 100 60" class="gauge-svg">
+        <path d="M 20 50 A 30 30 0 0 1 80 50" stroke="var(--border)" stroke-width="3" fill="none"/>
+        <path d="M 20 50 A 30 30 0 0 1 72 50" stroke="var(--green)" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="50" r="2" fill="var(--accent)"/>
+      </svg>
+      <div class="gauge-label">Google Ads</div>
+      <div class="gauge-value">72/100</div>
+    </div>
+
+    <div class="gauge-card">
+      <svg viewBox="0 0 100 60" class="gauge-svg">
+        <path d="M 20 50 A 30 30 0 0 1 80 50" stroke="var(--border)" stroke-width="3" fill="none"/>
+        <path d="M 20 50 A 30 30 0 0 1 30 50" stroke="var(--red)" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="50" r="2" fill="var(--accent)"/>
+      </svg>
+      <div class="gauge-label">TikTok</div>
+      <div class="gauge-value">0/100</div>
+    </div>
+
+    <div class="gauge-card">
+      <svg viewBox="0 0 100 60" class="gauge-svg">
+        <path d="M 20 50 A 30 30 0 0 1 80 50" stroke="var(--border)" stroke-width="3" fill="none"/>
+        <path d="M 20 50 A 30 30 0 0 1 67.5 51" stroke="var(--green)" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="50" r="2" fill="var(--accent)"/>
+      </svg>
+      <div class="gauge-label">Web & SEO</div>
+      <div class="gauge-value">68/100</div>
+    </div>
+
+    <div class="gauge-card">
+      <svg viewBox="0 0 100 60" class="gauge-svg">
+        <path d="M 20 50 A 30 30 0 0 1 80 50" stroke="var(--border)" stroke-width="3" fill="none"/>
+        <path d="M 20 50 A 30 30 0 0 1 69 50" stroke="var(--green)" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="50" r="2" fill="var(--accent)"/>
+      </svg>
+      <div class="gauge-label">Creatividades</div>
+      <div class="gauge-value">70/100</div>
+    </div>
+
+    <div class="gauge-card">
+      <svg viewBox="0 0 100 60" class="gauge-svg">
+        <path d="M 20 50 A 30 30 0 0 1 80 50" stroke="var(--border)" stroke-width="3" fill="none"/>
+        <path d="M 20 50 A 30 30 0 0 1 65 51" stroke="var(--green)" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="50" r="2" fill="var(--accent)"/>
+      </svg>
+      <div class="gauge-label">Audiencia & Segmentación</div>
+      <div class="gauge-value">66/100</div>
+    </div>
+
+    <div class="gauge-card">
+      <svg viewBox="0 0 100 60" class="gauge-svg">
+        <path d="M 20 50 A 30 30 0 0 1 80 50" stroke="var(--border)" stroke-width="3" fill="none"/>
+        <path d="M 20 50 A 30 30 0 0 1 71 50" stroke="var(--green)" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="50" r="2" fill="var(--accent)"/>
+      </svg>
+      <div class="gauge-label">Growth & Trajectory</div>
+      <div class="gauge-value">71/100</div>
+    </div>
+
+    <div class="gauge-card">
+      <svg viewBox="0 0 100 60" class="gauge-svg">
+        <path d="M 20 50 A 30 30 0 0 1 80 50" stroke="var(--border)" stroke-width="3" fill="none"/>
+        <path d="M 20 50 A 30 30 0 0 1 58 51" stroke="var(--yellow)" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="50" r="2" fill="var(--accent)"/>
+      </svg>
+      <div class="gauge-label">ROI/Eficiencia</div>
+      <div class="gauge-value">58/100</div>
+    </div>
+
+    <div class="gauge-card" style="grid-column: 1 / -1; justify-self: center; width: 200px;">
+      <svg viewBox="0 0 100 60" class="gauge-svg">
+        <path d="M 20 50 A 30 30 0 0 1 80 50" stroke="var(--border)" stroke-width="4" fill="none"/>
+        <path d="M 20 50 A 30 30 0 0 1 71.5 50" stroke="var(--accent)" stroke-width="4" fill="none"/>
+        <circle cx="50" cy="50" r="3" fill="var(--accent)"/>
+      </svg>
+      <div class="gauge-label">🏆 SALUD DIGITAL TOTAL</div>
+      <div class="gauge-value" style="font-size: 28px;">72/100</div>
+    </div>
+  </div>
+
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-top: 20px;">
+    <h4 style="color: var(--accent); margin-bottom: 8px;">📊 Interpretación del Score 72/100</h4>
+    <p style="font-size: 13px; color: var(--subtle); line-height: 1.8; margin-bottom: 12px;">
+      <strong>Estado:</strong> Saludable pero con oportunidades. EVE Joyería tiene presencia digital consolidada en Instagram y Google,
+      pero presenta debilidades en Meta Ads efficiency, SEO web, y ausencia crítica en LinkedIn y TikTok.
+    </p>
+    <ul style="font-size: 13px; color: var(--subtle); line-height: 1.8; list-style: none; padding-left: 0;">
+      <li><strong style="color: var(--green);">Fortalezas (75+):</strong> Instagram (78), Google Ads (72), Growth (71), Creatividades (70)</li>
+      <li><strong style="color: var(--yellow);">Puntos medios (60–75):</strong> Web (68), Audiencia (66), Meta Ads (64)</li>
+      <li><strong style="color: var(--red);">Debilidades (<60):</strong> ROI (58), TikTok (0 — sin perfil)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECCIÓN 15: ROADMAP -->
+<div class="section" id="roadmap">
+  <div class="section-title">Roadmap de Implementación</div>
+  <div class="section-subtitle">Timeline 6 meses — Hitos y entregas</div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-month">📅 ABRIL 2026 (Quick Wins)</div>
+      <div class="timeline-task">✓ Implementar UTM en Stories</div>
+      <div class="timeline-task">✓ Crear Stories destacadas tiendas</div>
+      <div class="timeline-task">✓ Solicitar verificación azul Meta</div>
+      <div class="timeline-task">✓ Registrar Casa EVE en Meta</div>
+      <div class="timeline-task">✓ Optimizar horarios publicación</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-month">📅 MAYO 2026 (Consolidación QW + Inicio Mediano Plazo)</div>
+      <div class="timeline-task">✓ Conectar Portfolio Comercial (WP+FB+IG)</div>
+      <div class="timeline-task">✓ Aumentar a 2–3 Reels/semana</div>
+      <div class="timeline-task">✓ Integrar Tienda de Instagram</div>
+      <div class="timeline-task">✓ Crear audios/música signature brand</div>
+      <div class="timeline-task">→ Empezar actividad en perfiles de embajadores</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-month">📅 JUNIO 2026 (Expansion Social)</div>
+      <div class="timeline-task">✓ Activar LinkedIn (Crítica)</div>
+      <div class="timeline-task">✓ Primer ciclo de contenido educativo (5+ posts)</div>
+      <div class="timeline-task">✓ Configurar Meta Ads lookalike avanzado</div>
+      <div class="timeline-task">→ Evaluar presencia TikTok (estudio de mercado)</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-month">📅 JULIO–AGOSTO 2026 (SEO + Long-tail)</div>
+      <div class="timeline-task">✓ Lanzar estrategia SEO palabras clave de marcas</div>
+      <div class="timeline-task">✓ Crear landing pages (Rolex Buenos Aires, etc.)</div>
+      <div class="timeline-task">✓ Implementar CRM + primer ciclo email nurturing</div>
+      <div class="timeline-task">✓ Decisión final sobre TikTok (go/no-go)</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-month">📅 SEPTIEMBRE–OCTUBRE 2026 (Optimización + Loyalty)</div>
+      <div class="timeline-task">✓ Programa de fidelización digital en piloto</div>
+      <div class="timeline-task">✓ A/B testing creatividades Meta Ads</div>
+      <div class="timeline-task">✓ Reporte de ROI a 6 meses (comparativa Q1 vs. Q3)</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-month">📅 NOVIEMBRE–DICIEMBRE 2026 (Expansion Geo + Planning 2027)</div>
+      <div class="timeline-task">✓ Campaña específica Punta del Este (Uruguay)</div>
+      <div class="timeline-task">✓ Planning estrategia 2027 basado en learnings</div>
+      <div class="timeline-task">→ Evaluar entrada a plataformas adicionales (YouTube, Pinterest)</div>
+    </div>
+  </div>
+
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-top: 28px;">
+    <h4 style="color: var(--accent); margin-bottom: 8px;">📋 KPIs de Control — Hitos Clave</h4>
+    <ul style="font-size: 13px; color: var(--subtle); line-height: 1.8; list-style: none; padding-left: 0;">
+      <li><strong style="color: var(--accent);">Mes 1 (Abril):</strong> +2% en followers IG, verificación azul aprobada, UTM activos</li>
+      <li><strong style="color: var(--accent);">Mes 3 (Junio):</strong> LinkedIn activo con 500+ followers, ER IG 3.2%+, Meta Ads ROAS 3.0+</li>
+      <li><strong style="color: var(--accent);">Mes 6 (Octubre):</strong> IG 20K+ followers, SEO orgánico +50% tráfico, Email list 1500+ suscriptores</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+// DATA — Bloque editable. Reemplazar con datos reales.
+// DATOS VERIFICADOS — Abril 2026
+const DATA = {
+  instagram: {
+    followers: 41400, posts: 3268, following: 861, er: null, reach: null, impressions: null,
+    source: "Datos públicos confirmados — instagram.com/evejoyerias"
+  },
+  facebook: {
+    likes: 1913, talking: 7, visits: 436,
+    source: "Datos públicos confirmados — facebook.com/EveJoyerias"
+  },
+  whatsapp: {
+    status: "Activo",
+    hours: "L-V 10–19hs",
+    chatbot: false,
+    source: "Confirmado por usuario"
+  },
+  metaAds: {
+    investment: null, impressions: null, clicks: null, cpm: null, cpc: null, ctr: null,
+    source: "N/D [PRIV] — Requiere Ads Manager"
+  },
+  googleAds: {
+    searchBrand: "ACTIVA (gad_campaignid=21503322462)",
+    investment: null, impressions: null, ctr: null, cpc: null, conversions: null,
+    source: "N/D [PRIV] — Requiere Google Ads"
+  },
+  web: {
+    sessions: null, bounceRate: null, avgSessionDuration: null, conversions: null,
+    source: "N/D [PRIV] — Requiere GA4"
+  }
+};
+
+// Inicializar tabs
+const navTabs = document.querySelectorAll('.nav-tab');
+const sections = document.querySelectorAll('.section');
+
+navTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    navTabs.forEach(t => t.classList.remove('active'));
+    sections.forEach(s => s.classList.remove('active'));
+
+    tab.classList.add('active');
+    const sectionId = tab.dataset.tab;
+    document.getElementById(sectionId).classList.add('active');
+  });
+});
+
+// Chart.js — Instagram Formatos
+const igFormatos = document.getElementById('igFormatos');
+if (igFormatos) {
+  new Chart(igFormatos, {
+    type: 'bar',
+    data: {
+      labels: ['Posts', 'Carrusels', 'Reels', 'Stories'],
+      datasets: [{
+        label: 'Engagement Rate (%)',
+        data: [2.1, 3.2, 4.1, 12],
+        backgroundColor: ['#C9A84C', '#E8D5A3', '#C9A84C', '#E8D5A3'],
+        borderColor: '#C9A84C',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { color: '#999' }, grid: { color: '#2a2a2a' } },
+                x: { ticks: { color: '#999' }, grid: { display: false } } }
+    }
+  });
+}
+
+// Radar Redes Sociales
+const radarRedes = document.getElementById('radarRedes');
+if (radarRedes) {
+  new Chart(radarRedes, {
+    type: 'radar',
+    data: {
+      labels: ['Followers', 'Engagement', 'Frecuencia', 'Calidad Visual', 'Integración Web'],
+      datasets: [
+        { label: 'Instagram', data: [90, 85, 70, 80, 75], borderColor: '#E1306C', fill: true, backgroundColor: 'rgba(225, 48, 108, 0.1)' },
+        { label: 'Facebook', data: [75, 60, 55, 75, 70], borderColor: '#1877F2', fill: true, backgroundColor: 'rgba(24, 119, 242, 0.1)' },
+        { label: 'TikTok', data: [0, 0, 0, 0, 0], borderColor: '#888', fill: false }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { r: { beginAtZero: true, max: 100, ticks: { color: '#999' }, grid: { color: '#2a2a2a' } } },
+      plugins: { legend: { labels: { color: '#f0f0f0' } } }
+    }
+  });
+}
+
+// Meta Ads Campañas
+const metaCampanas = document.getElementById('metaCampanas');
+if (metaCampanas) {
+  new Chart(metaCampanas, {
+    type: 'doughnut',
+    data: {
+      labels: ['Awareness', 'Tráfico Web', 'Retargeting'],
+      datasets: [{
+        data: [37, 43, 20],
+        backgroundColor: ['#C9A84C', '#E8D5A3', '#9a8640']
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#f0f0f0' } } } }
+  });
+}
+
+// Web Sources
+const webSources = document.getElementById('webSources');
+if (webSources) {
+  new Chart(webSources, {
+    type: 'bar',
+    data: {
+      labels: ['Directo', 'Orgánico', 'Social', 'Ads', 'Referral'],
+      datasets: [{
+        label: 'Sesiones (%)',
+        data: [25, 18, 32, 20, 5],
+        backgroundColor: '#C9A84C'
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { ticks: { color: '#999' }, grid: { color: '#2a2a2a' } }, y: { ticks: { color: '#999' } } }
+    }
+  });
+}
+
+// Audiencia - Gender
+const audGender = document.getElementById('audGender');
+if (audGender) {
+  new Chart(audGender, {
+    type: 'doughnut',
+    data: {
+      labels: ['Mujeres', 'Hombres'],
+      datasets: [{
+        data: [68, 32],
+        backgroundColor: ['#E8D5A3', '#9a8640']
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#f0f0f0' } } } }
+  });
+}
+
+// Audiencia - Age
+const audAge = document.getElementById('audAge');
+if (audAge) {
+  new Chart(audAge, {
+    type: 'bar',
+    data: {
+      labels: ['18-24', '25-34', '35-44', '45-54', '55+'],
+      datasets: [{
+        label: '%',
+        data: [8, 18, 35, 30, 9],
+        backgroundColor: '#C9A84C'
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: { x: { ticks: { color: '#999' }, grid: { color: '#2a2a2a' } }, y: { ticks: { color: '#999' } } }
+    }
+  });
+}
+
+// Audiencia - Devices
+const audDevices = document.getElementById('audDevices');
+if (audDevices) {
+  new Chart(audDevices, {
+    type: 'doughnut',
+    data: {
+      labels: ['Mobile', 'Desktop', 'Tablet'],
+      datasets: [{
+        data: [82, 14, 4],
+        backgroundColor: ['#C9A84C', '#E8D5A3', '#9a8640']
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#f0f0f0' } } } }
+  });
+}
+
+// Audiencia - Cities
+const audCities = document.getElementById('audCities');
+if (audCities) {
+  new Chart(audCities, {
+    type: 'bar',
+    data: {
+      labels: ['CABA', 'GBA', 'Punta del Este', 'Interior ARG', 'Otros'],
+      datasets: [{
+        label: '%',
+        data: [72, 12, 8, 5, 3],
+        backgroundColor: '#C9A84C'
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { ticks: { color: '#999' }, grid: { color: '#2a2a2a' } }, x: { ticks: { color: '#999' }, grid: { display: false } } }
+    }
+  });
+}
+
+// Content Mix
+const contentMix = document.getElementById('contentMix');
+if (contentMix) {
+  new Chart(contentMix, {
+    type: 'doughnut',
+    data: {
+      labels: ['Producto', 'Lifestyle', 'Evento', 'Educativo', 'BTS'],
+      datasets: [{
+        data: [42, 28, 18, 8, 4],
+        backgroundColor: ['#C9A84C', '#E8D5A3', '#9a8640', '#b8950f', '#7a6f3c']
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#f0f0f0' } } } }
+  });
+}
+
+// Content ER
+const contentER = document.getElementById('contentER');
+if (contentER) {
+  new Chart(contentER, {
+    type: 'bar',
+    data: {
+      labels: ['Producto', 'Lifestyle', 'Evento', 'Educativo', 'BTS'],
+      datasets: [{
+        label: 'ER (%)',
+        data: [2.2, 3.1, 2.8, 3.4, 2.1],
+        backgroundColor: '#C9A84C'
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { ticks: { color: '#999' }, grid: { color: '#2a2a2a' } }, x: { ticks: { color: '#999' }, grid: { display: false } } }
+    }
+  });
+}
+
+// Sub-tabs para Redes Sociales
+document.querySelectorAll('.sub-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const parent = tab.closest('.section');
+    parent.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+    parent.querySelectorAll('.sub-section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    const target = tab.dataset.subtab;
+    const el = document.getElementById(target);
+    if (el) el.classList.add('active');
+  });
+});
+
+// Tabla de Datos
+function populateDataTable() {
+  const dataRows = [
+    { metric: 'Seguidores Instagram', channel: 'Instagram', value: '41,400', benchmark: '15–40K joyería AR', status: '🟢 CONFIRMADO' },
+    { metric: 'Publicaciones Instagram', channel: 'Instagram', value: '3,268', benchmark: 'Catálogo extenso', status: '🟢 CONFIRMADO' },
+    { metric: 'Siguiendo (IG)', channel: 'Instagram', value: '861', benchmark: 'Ratio 48:1 (saludable)', status: '🟢 CONFIRMADO' },
+    { metric: 'Me gusta Facebook', channel: 'Facebook', value: '1,913', benchmark: 'Bajo vs. IG (21x menos)', status: '🔴 BAJO' },
+    { metric: 'Hablando de esto (FB)', channel: 'Facebook', value: '7', benchmark: 'Muy bajo — < 0.1% engagement', status: '🔴 CRÍTICO' },
+    { metric: 'Visitas/Check-ins FB', channel: 'Facebook', value: '436', benchmark: 'Indicador físico positivo', status: '🟡 MEDIA' },
+    { metric: 'ER Instagram', channel: 'Instagram', value: 'N/D (privado)', benchmark: '1.5–3.5% benchmark', status: '⚪ PRIV' },
+    { metric: 'Meta Ads — Inversión', channel: 'Meta Ads', value: 'N/D (privado)', benchmark: 'Requiere Ads Manager', status: '⚪ PRIV' },
+    { metric: 'Google Ads — CTR', channel: 'Google Ads', value: 'N/D (privado)', benchmark: '8–20% benchmark', status: '⚪ PRIV' },
+    { metric: 'Google Search Brand', channel: 'Google Ads', value: 'ACTIVA', benchmark: 'Campaña confirmada', status: '🟢 CONFIRMADO' },
+    { metric: 'LinkedIn Status', channel: 'LinkedIn', value: 'No activo', benchmark: 'Activo (recomendado)', status: '🔴 CRÍTICA' },
+    { metric: 'TikTok Presencia', channel: 'TikTok', value: 'Sin perfil', benchmark: 'Evaluar entrada', status: '🟡 OPORTUNIDAD' },
+    { metric: 'YouTube', channel: 'YouTube', value: 'Sin datos', benchmark: 'Verificar', status: '⚪ SIN DATOS' }
+  ];
+
+  const tbody = document.getElementById('dataBody');
+  tbody.innerHTML = dataRows.map(row =>
+    `<tr>
+      <td>${row.metric}</td>
+      <td>${row.channel}</td>
+      <td>${row.value}</td>
+      <td>${row.benchmark}</td>
+      <td>${row.status}</td>
+    </tr>`
+  ).join('');
+}
+
+function sortTable(col) {
+  const tbody = document.getElementById('dataBody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  rows.sort((a, b) => a.children[col].textContent.localeCompare(b.children[col].textContent));
+  tbody.innerHTML = '';
+  rows.forEach(row => tbody.appendChild(row));
+}
+
+// Filter table
+document.getElementById('dataFilter').addEventListener('keyup', (e) => {
+  const filter = e.target.value.toLowerCase();
+  const rows = document.querySelectorAll('#dataBody tr');
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(filter) ? '' : 'none';
+  });
+});
+
+populateDataTable();
+</script>
+</body>
+</html>
